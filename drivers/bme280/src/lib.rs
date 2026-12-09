@@ -75,13 +75,10 @@ where
             .write_read(BME280_I2C_ADDR, &[REG_PRESS_MSB], &mut data)
             .map_err(Error::I2c)?;
 
-        let pressure = ((data[0] as u32) << 12)
-            | ((data[1] as u32) << 4)
-            | ((data[2] as u32) >> 4);
+        let pressure = ((data[0] as u32) << 12) | ((data[1] as u32) << 4) | ((data[2] as u32) >> 4);
 
-        let temperature = ((data[3] as u32) << 12)
-            | ((data[4] as u32) << 4)
-            | ((data[5] as u32) >> 4);
+        let temperature =
+            ((data[3] as u32) << 12) | ((data[4] as u32) << 4) | ((data[5] as u32) >> 4);
 
         let humidity = ((data[6] as u32) << 8) | (data[7] as u32);
 

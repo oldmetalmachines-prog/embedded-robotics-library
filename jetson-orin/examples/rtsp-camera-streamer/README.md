@@ -65,7 +65,6 @@ Already in `Cargo.toml`:
 [dependencies]
 gstreamer = "0.21"
 gstreamer-rtsp-server = "0.21"
-glib = "0.21"
 clap = { version = "4", features = ["derive"] }
 anyhow = "1"
 ```

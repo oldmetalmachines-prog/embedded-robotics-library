@@ -7,5 +7,3 @@ edition = "2021"
 gpio-cdev = "0.6"
 anyhow = "1.0"
 
-[profile.release]
-opt-level = 3

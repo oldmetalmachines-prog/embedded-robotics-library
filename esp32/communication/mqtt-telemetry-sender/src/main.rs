@@ -17,8 +17,16 @@ fn main() -> anyhow::Result<()> {
 
     let mqtt_config = MqttClientConfiguration {
         client_id: Some("esp32-telemetry-sender"),
-        username: if !mqtt_user.is_empty() { Some(&mqtt_user) } else { None },
-        password: if !mqtt_pass.is_empty() { Some(&mqtt_pass) } else { None },
+        username: if !mqtt_user.is_empty() {
+            Some(&mqtt_user)
+        } else {
+            None
+        },
+        password: if !mqtt_pass.is_empty() {
+            Some(&mqtt_pass)
+        } else {
+            None
+        },
         ..Default::default()
     };
 

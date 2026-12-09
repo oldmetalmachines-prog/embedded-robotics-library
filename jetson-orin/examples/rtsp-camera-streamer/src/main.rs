@@ -1,9 +1,9 @@
 use anyhow::{Context, Result};
 use clap::Parser;
-use gstreamer as gst;
-use gstreamer::prelude::*;
-use gstreamer_rtsp_server as gst_rtsp_server;
 use gst_rtsp_server::prelude::*;
+use gstreamer as gst;
+use gstreamer::glib;
+use gstreamer_rtsp_server as gst_rtsp_server;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about = "RTSP Camera Streamer for Jetson Orin Nano", long_about = None)]
@@ -67,17 +67,21 @@ fn main() -> Result<()> {
 
     println!("🎥 RTSP Camera Streamer");
     println!("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-    
+
     if args.csi {
         println!("📹 Camera: CSI (nvarguscamerasrc)");
     } else {
         println!("📹 Camera: USB ({})", args.device);
     }
-    
-    println!("🔧 Resolution: {}x{} @ {}fps", args.width, args.height, args.framerate);
-    println!("🌐 RTSP URL: rtsp://{}:{}{}", 
+
+    println!(
+        "🔧 Resolution: {}x{} @ {}fps",
+        args.width, args.height, args.framerate
+    );
+    println!(
+        "🌐 RTSP URL: rtsp://{}:{}{}",
         get_local_ip().unwrap_or_else(|_| "localhost".to_string()),
-        args.port, 
+        args.port,
         args.mount
     );
     println!("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
@@ -85,20 +89,22 @@ fn main() -> Result<()> {
     // Create RTSP server
     let main_loop = glib::MainLoop::new(None, false);
     let server = gst_rtsp_server::RTSPServer::new();
-    
+
     server.set_service(&args.port.to_string());
 
     // Get the mount points
-    let mounts = server.mount_points().context("Failed to get mount points")?;
+    let mounts = server
+        .mount_points()
+        .context("Failed to get mount points")?;
 
     // Create factory
     let factory = gst_rtsp_server::RTSPMediaFactory::new();
-    
+
     // Build and set the pipeline
     let pipeline = build_pipeline(&args);
     println!("📋 GStreamer Pipeline:");
     println!("{}\n", pipeline);
-    
+
     factory.set_launch(&pipeline);
     factory.set_shared(true);
 
@@ -110,9 +116,10 @@ fn main() -> Result<()> {
 
     println!("✅ RTSP server started!");
     println!("📺 View with VLC or ffplay:");
-    println!("   vlc rtsp://{}:{}{}", 
+    println!(
+        "   vlc rtsp://{}:{}{}",
         get_local_ip().unwrap_or_else(|_| "<jetson-ip>".to_string()),
-        args.port, 
+        args.port,
         args.mount
     );
     println!("\n⏸️  Press Ctrl+C to stop\n");
@@ -121,19 +128,22 @@ fn main() -> Result<()> {
     main_loop.run();
 
     // Cleanup
-    gst::deinit();
-    glib::source_remove(id);
+    // SAFETY: the main loop has exited and no GStreamer objects are used after this point.
+    unsafe {
+        gst::deinit();
+    }
+    id.remove();
 
     Ok(())
 }
 
 fn get_local_ip() -> Result<String> {
     use std::net::UdpSocket;
-    
+
     // Connect to Google DNS to determine local IP
     let socket = UdpSocket::bind("0.0.0.0:0")?;
     socket.connect("8.8.8.8:80")?;
     let addr = socket.local_addr()?;
-    
+
     Ok(addr.ip().to_string())
 }

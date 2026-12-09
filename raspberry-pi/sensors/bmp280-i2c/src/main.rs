@@ -1,3 +1,6 @@
+// Register values below are grouped by bit-field (osrs_t/osrs_p/mode), not by nibble.
+#![allow(clippy::unusual_byte_groupings)]
+
 use anyhow::{bail, Context, Result};
 use embedded_hal::i2c::I2c;
 use linux_embedded_hal::I2cdev;
