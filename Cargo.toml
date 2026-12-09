@@ -1,6 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
+  "common/control/differential-drive-mixer",
+  "common/geometry/coordinate-transform",
+  "common/sensors/ema-filter",
   "drivers/bme280",
   "esp32/communication/mqtt-telemetry-sender",
   "esp32/utilities/i2c-scanner",
@@ -14,6 +17,9 @@ members = [
 ]
 
 default-members = [
+  "common/control/differential-drive-mixer",
+  "common/geometry/coordinate-transform",
+  "common/sensors/ema-filter",
   "drivers/bme280",
   "jetson-orin/examples/gpio-blink",
   "jetson-orin/examples/pwm-servo",
