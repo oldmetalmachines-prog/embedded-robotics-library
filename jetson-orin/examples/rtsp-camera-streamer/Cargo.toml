@@ -7,7 +7,6 @@ edition = "2021"
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 
-# Stable set (glib has stable 0.21.x)
+# glib is re-exported as gstreamer::glib so its version always matches gstreamer
 gstreamer = "0.21"
 gstreamer-rtsp-server = "0.21"
-glib = "0.21"

@@ -11,7 +11,6 @@ members = [
   "jetson-orin/examples/pwm-servo",
   "jetson-orin/examples/rtsp-camera-streamer",
   "raspberry-pi/gpio/servo-controller",
-  "raspberry-pi/ros2-integration",
   "raspberry-pi/sensors/bmp280-i2c",
   "raspberry-pi/utilities/udp-telemetry-receiver",
 ]
@@ -30,6 +29,9 @@ default-members = [
 ]
 exclude = [
   "rppal",
+  "raspberry-pi/ros2-integration",
+  "raspberry-pi/protocols",
+  "robotic-arms",
   "awesome-embedded-rust",
   "awesome-esp-rust",
 ]

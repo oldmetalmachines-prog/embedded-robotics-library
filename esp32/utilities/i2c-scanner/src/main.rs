@@ -3,12 +3,7 @@
 
 use esp_backtrace as _;
 use esp_hal::{
-    clock::ClockControl,
-    delay::Delay,
-    gpio::IO,
-    i2c::I2C,
-    peripherals::Peripherals,
-    prelude::*,
+    clock::ClockControl, delay::Delay, gpio::IO, i2c::I2C, peripherals::Peripherals, prelude::*,
 };
 use esp_println::println;
 
@@ -25,13 +20,7 @@ fn main() -> ! {
     let sda = io.pins.gpio21;
     let scl = io.pins.gpio22;
 
-    let mut i2c = I2C::new(
-        peripherals.I2C0,
-        sda,
-        scl,
-        100u32.kHz(),
-        &clocks,
-    );
+    let mut i2c = I2C::new(peripherals.I2C0, sda, scl, 100u32.kHz(), &clocks);
 
     println!("\n=== ESP32 I2C Scanner ===");
     println!("Scanning I2C bus on SDA=GPIO21, SCL=GPIO22\n");

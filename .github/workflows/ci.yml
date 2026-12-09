@@ -64,3 +64,55 @@ jobs:
       - name: Build (check)
         working-directory: rppal
         run: cargo check --all-targets --all-features
+
+  rust-workspace:
+    name: Rust workspace (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GStreamer dev packages (rtsp-camera-streamer)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglib2.0-dev libgstreamer1.0-dev \
+            libgstreamer-plugins-base1.0-dev libgstrtspserver-1.0-dev
+
+      - name: Install Rust toolchain (stable)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      # Vendored code (rppal, robotic-arms, ...) is excluded from the workspace in Cargo.toml.
+      # The two ESP32 bare-metal/ESP-IDF crates need the Xtensa/ESP-IDF toolchain and cannot
+      # build on a plain Linux runner, so they are skipped here.
+      - name: Format (rustfmt)
+        run: cargo fmt --all -- --check
+
+      - name: Lint (clippy)
+        run: >
+          cargo clippy --workspace --all-targets
+          --exclude mqtt-telemetry-sender --exclude i2c-scanner
+          -- -D warnings
+
+      - name: Test
+        run: >
+          cargo test --workspace
+          --exclude mqtt-telemetry-sender --exclude i2c-scanner
+
+  python-common:
+    name: Python tests (common/python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pytest
+        run: |
+          python -m pip install pytest
+          python -m pytest common/python
