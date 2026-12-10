@@ -17,7 +17,7 @@ Centralized repository of tested or in-progress code for:
 Top-level directories currently in use:
 
 ```text
-common/             Shared protocol definitions and reusable assets
+common/             Hardware-independent Rust crates, Python robotics utilities, and protocol definitions
 drivers/            Rust drivers and hardware support crates
 esp32/              ESP32 communication, utilities, sensors, and examples
 farm-equipment/     ISOBUS and agricultural protocol references
@@ -27,6 +27,9 @@ jetson-ros2/        Jetson ROS2 packages and integrations
 obd2-diagnostics/   OBD-II diagnostics code in multiple languages
 raspberry-pi/       Raspberry Pi GPIO, protocol, utility, and ROS2 projects
 servo-control/      Servo and EtherCAT reference code
+robotic-arms/       Open-source robotic-arm references
+rppal/              Vendored Raspberry Pi peripheral access library
+docs/               Platform notes and templates
 ```
 
 ## Rust workspace
@@ -34,6 +37,9 @@ servo-control/      Servo and EtherCAT reference code
 The Rust workspace is defined in the repository root `Cargo.toml` and currently includes these crates:
 
 ```text
+common/control/differential-drive-mixer
+common/geometry/coordinate-transform
+common/sensors/ema-filter
 drivers/bme280
 esp32/communication/mqtt-telemetry-sender
 esp32/utilities/i2c-scanner
@@ -41,7 +47,6 @@ jetson-orin/examples/gpio-blink
 jetson-orin/examples/pwm-servo
 jetson-orin/examples/rtsp-camera-streamer
 raspberry-pi/gpio/servo-controller
-raspberry-pi/ros2-integration
 raspberry-pi/sensors/bmp280-i2c
 raspberry-pi/utilities/udp-telemetry-receiver
 ```
