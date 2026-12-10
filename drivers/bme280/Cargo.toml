@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Minimal embedded-hal BME280 driver"
-repository = "https://github.com/oldmetalmachines-prog/rust-embedded-library"
+repository = "https://github.com/oldmetalmachines-prog/embedded-robotics-library"
 
 [dependencies]
 embedded-hal = "0.2"
