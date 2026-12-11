@@ -6,7 +6,7 @@ If a third-party project is included as a vendored copy (present in this repo as
 must remain intact in that directory. When possible, prefer using upstream links or git submodules instead of
 vendoring full repositories.
 
-## Vendored directories (currently in this repo)
+## Git submodules (pinned commits, not vendored copies)
 
 - awesome-embedded-rust — https://github.com/rust-embedded/awesome-embedded-rust
 - awesome-esp-rust — https://github.com/esp-rs/awesome-esp-rust
@@ -35,12 +35,12 @@ If you remove a vendored directory in favor of a submodule or external link, upd
 ## J1939 / Automotive CAN (referenced/adapted code)
 
 - Open-SAE-J1939 — https://github.com/DanielMartensson/Open-SAE-J1939 — Author: Daniel Mårtensson — License: MIT
-- J1939-Framework — https://github.com/famez/J1939-Framework — Author: famez — License: GPL-3.0
+- J1939-Framework — https://github.com/famez/J1939-Framework — Author: famez — License: MIT
 - python-can-j1939 — https://github.com/juergenH87/python-can-j1939 — Author: juergenH87 — License: MIT
 
 ## Yaskawa / Industrial Servo (referenced/adapted code)
 
-- IGH-EtherCAT-motor-control-sample — https://github.com/CalvinHsu1223/IGH-EtherCAT-motor-control-sample — Author: CalvinHsu1223 — License: See repository
+- IGH-EtherCAT-motor-control-sample — https://github.com/CalvinHsu1223/IGH-EtherCAT-motor-control-sample — Author: CalvinHsu1223 — License: GPL-2.0 (IgH EtherCAT Master header in servo-control/yaskawa-ethercat/c/)
 
 ---
 

@@ -28,7 +28,7 @@ obd2-diagnostics/   OBD-II diagnostics code in multiple languages
 raspberry-pi/       Raspberry Pi GPIO, protocol, utility, and ROS2 projects
 servo-control/      Servo and EtherCAT reference code
 robotic-arms/       Open-source robotic-arm references
-rppal/              Vendored Raspberry Pi peripheral access library
+rppal/              Git submodule: Raspberry Pi peripheral access library
 docs/               Platform notes and templates
 ```
 
