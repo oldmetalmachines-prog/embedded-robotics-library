@@ -1,13 +1,12 @@
 # Yaskawa EtherCAT Servo Control (C)
 
 Source: https://github.com/CalvinHsu1223/IGH-EtherCAT-motor-control-sample
-License: See original repository
+License: GPL-2.0 (stated in the IgH EtherCAT Master header of the three .c files)
 Language: C
 
 ## Files
 
 - `main_yas.c` — Basic Yaskawa Sigma-7 EtherCAT control via IGH master
-- `main_yas2.c` — Extended Yaskawa control example
 - `main_yas_dc.c` — Yaskawa with distributed clocks (real-time sync)
 - `main_igh_ethercat.c` — Generic IGH EtherCAT master application
 
