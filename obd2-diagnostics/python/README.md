@@ -2,7 +2,7 @@
 
 Source: https://github.com/barracuda-fsh/pyobd
 Author: barracuda-fsh
-License: GPL-2.0
+License: GPL-2.0-or-later (includes python-OBD by Brendan Whitfield in `obd/`, https://github.com/brendan-w/python-OBD)
 Language: Python
 
 ## Purpose

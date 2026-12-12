@@ -109,4 +109,4 @@ Each project folder contains:
 
 ## 🔒 License
 
-MIT License - See LICENSE file
+MIT License - See LICENSE file. Vendored third-party directories keep their own licences; some are **not MIT** (GPL-2.0 in `obd2-diagnostics/python/` and `servo-control/yaskawa-ethercat/c/`, 4-clause BSD in `jetson-ros2/gpio/cpp/jetson-xavier-gpio/`). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

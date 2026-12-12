@@ -41,13 +41,13 @@ All projects are third-party — see `../THIRD_PARTY_NOTICES.md` for attribution
 
 ### interbotix_ros_manipulators (ROS2 / Python / C++)
 - **Source**: https://github.com/Interbotix/interbotix_ros_manipulators
-- **License**: BSD-2-Clause
+- **License**: BSD-3-Clause
 - **Description**: ROS2 packages for Interbotix arms (WidowX, ReactorX, etc.); MoveIt integration
 - **Compile status**: REQUIRES ROS2 (Humble/Iron) + colcon build system
 - **Build**: ROS2 workspace only — `colcon build --packages-select interbotix_xs_sdk`
 
 ### moveo_ros (ROS1 / C++)
-- **Source**: https://github.com/4ndreas/BionicArm
+- **Source**: https://github.com/jesseweisberg/moveo_ros (Jesse Weisberg)
 - **License**: MIT
 - **Description**: ROS1 packages for the open-source Moveo 3D-printed robotic arm
 - **Compile status**: REQUIRES ROS1 (Noetic) + catkin build system
