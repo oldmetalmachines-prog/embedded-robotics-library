@@ -56,7 +56,8 @@ If you remove a vendored directory in favor of a submodule or external link, upd
 ## jetson-gpio
 - **Location:** jetson-ros2/gpio/python/jetson-gpio/
 - **Source:** https://github.com/NVIDIA/jetson-gpio
-- **Author:** NVIDIA Corporation
+- **Author:** NVIDIA Corporation; Ben Croston (RPi.GPIO lineage)
+- **Copyright:** (c) 2012-2017 Ben Croston; (c) 2019 NVIDIA Corporation (see `LICENSE.txt`)
 - **License:** MIT
 - **Purpose:** Official NVIDIA Python library for Jetson GPIO control (Orin, AGX, Nano, Xavier)
 
@@ -65,8 +66,8 @@ If you remove a vendored directory in favor of a submodule or external link, upd
 ## JetsonXavierGPIO
 - **Location:** jetson-ros2/gpio/cpp/jetson-xavier-gpio/
 - **Source:** https://github.com/gaosiy/JetsonXavierGPIO
-- **Author:** gaosiy
-- **License:** MIT
+- **Author:** gaosiy (2019), originally from MengHuanLee/jetsonTX2GPIO; based on JetsonHacks (2015) and RidgeRun (2011) code
+- **License:** BSD-4-Clause (original 4-clause BSD with the RidgeRun advertising clause, per the `jetsonGPIO.h` header). **Not MIT.** Upstream has no LICENSE file and no GitHub licence; the header is the only licence grant. The advertising clause makes this code GPL-incompatible.
 - **Purpose:** C/C++ sysfs GPIO interface for Jetson AGX Xavier
 
 ---
@@ -75,7 +76,7 @@ If you remove a vendored directory in favor of a submodule or external link, upd
 - **Location:** jetson-ros2/isaac-ros/isaac_ros_jetson/
 - **Source:** https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_jetson
 - **Author:** NVIDIA Corporation
-- **License:** Apache-2.0
+- **License:** MIT (see `LICENSE.md`, Copyright (c) 2024 NVIDIA Corporation)
 - **Purpose:** ROS2 Jetson stats, power monitoring, thermal management as diagnostic topics
 
 ---
@@ -137,15 +138,33 @@ If you remove a vendored directory in favor of a submodule or external link, upd
 ## interbotix_ros_manipulators
 - **Location:** robotic-arms/interbotix_ros_manipulators/
 - **Source:** https://github.com/Interbotix/interbotix_ros_manipulators
-- **Author:** Interbotix
-- **License:** BSD-2-Clause
+- **Author:** Trossen Robotics (Interbotix)
+- **License:** BSD-3-Clause (see `LICENSE`, Copyright (c) 2023 Trossen Robotics)
 - **Purpose:** ROS2 packages for Interbotix robot arms (WidowX, ReactorX series)
 
 ---
 
 ## moveo_ros
 - **Location:** robotic-arms/moveo_ros/
-- **Source:** https://github.com/4ndreas/BionicArm
-- **Author:** Andreas Bihlmaier
-- **License:** MIT
+- **Source:** https://github.com/jesseweisberg/moveo_ros
+- **Author:** Jesse Weisberg
+- **License:** MIT (see `LICENSE`, Copyright (c) 2018 Jesse Weisberg)
 - **Purpose:** ROS1 packages for the Moveo open-source 3D-printed robotic arm
+
+---
+
+## pyobd / python-OBD
+- **Location:** obd2-diagnostics/python/
+- **Source:** https://github.com/barracuda-fsh/pyobd (bundles python-OBD, https://github.com/brendan-w/python-OBD, in `obd/`)
+- **Author:** Jure Poljsak (barracuda-fsh); python-OBD by Brendan Whitfield; derived from pyOBD by Donour Sizemore, Secons Ltd. and Peter J. Creath
+- **License:** GPL-2.0-or-later (per the file headers: "either version 2 of the License, or (at your option) any later version"). **This directory is not MIT.**
+- **Purpose:** OBD-II diagnostics over ELM327 adapters (live sensors, DTCs, vehicle info)
+
+---
+
+## AgIsoStack++
+- **Location:** farm-equipment/isobus/cpp/
+- **Source:** https://github.com/Open-Agriculture/AgIsoStack-plus-plus
+- **Author:** Open-Agriculture contributors
+- **License:** MIT
+- **Purpose:** ISOBUS (ISO 11783) and J1939 CAN stack for agricultural equipment (C++)
